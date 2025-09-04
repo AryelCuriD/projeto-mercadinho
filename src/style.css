@@ -7,7 +7,6 @@ body {
     margin: 0;
     padding: 0;
     background-color: #f9f6f1;
-
 }
 
 header {
@@ -15,6 +14,93 @@ header {
     color: white;
     padding: 20px;
     text-align: center;
-    font-size: 1.5rem;
+    font-size: 2.5rem;
     font-family: "Sunkissed";
+}
+
+.tabelaItens {
+    max-width: 800px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+}
+
+.tituloLista {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;               
+}
+
+.tituloLista h2 {
+    color: #8C0B0B;
+    text-align: center;
+    margin: 0;
+}
+
+.acaoLista {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+}
+
+.acaoLista:hover {
+    transform: scale(1.2);
+}
+
+#tabelaItensLista {
+    margin-top: 15px;
+    overflow-x: auto; /* caso a tela fique pequena */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #8C0B0B;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f6f1;
+}
+
+tr:hover {
+    background-color: #f1eaea;
+}
+
+.acao {
+    width: 20px;
+    height: 20px;
+    margin-left: 5px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.acao:hover {
+    transform: scale(1.2);
+}
+
+.botaoAdicionar {
+    position: absolute;
+    top: 12rem;
+    left: 28rem;
+    transition: transform 0.6s ease-in-out;
+    cursor: pointer;
+}
+
+.botaoAdicionar:hover {
+    transform: rotate(180deg);
 }
