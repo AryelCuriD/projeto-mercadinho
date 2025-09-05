@@ -10,11 +10,12 @@
     <header>ARY-CURI MARKET</header>
 
 
-    <img src="./images/botaoAdicionar.png" class="botaoAdicionar" onclick="adicionarItem()">
+    
     
     <div class="tabelaItens">
         <div class="tituloLista">
             <h2>Lista de Itens</h2> 
+            <img src="./images/botaoAdicionar.png" class="botaoAdicionar" onclick="adicionarItem()">
         </div>
         <div id="tabelaItensLista"></div>
     </div>
@@ -22,6 +23,47 @@
 
 
 
+    <!-- Modal de Adicionar Item -->
+<div id="modalOverlay" class="modal-overlay">
+    <div class="modal">
+      <button class="fecharModal" onclick="fecharModal()">✖</button>
+      <h3>Adicionar Item</h3>
+      <form id="formAdicionar">
+        <label>Nome:</label>
+        <input type="text" id="nomeItem" required>
+  
+        <label>Estoque:</label>
+        <input type="text" id="estoqueItem" required>
+  
+        <label>Preço/KG:</label>
+        <input type="text" id="precoItem" required>
+  
+        <button type="submit" class="confirmar">Adicionar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Editar Item -->
+<div id="modalOverlayEditar" class="modal-overlay">
+    <div class="modal">
+      <button class="fecharModal" onclick="fecharModalEditar()">✖</button>
+      <h3>Editar Item</h3>
+      <form id="formEditar">
+        <label>Nome:</label>
+        <input type="text" id="nomeItemEditar" required>
+
+        <label>Estoque:</label>
+        <input type="text" id="estoqueItemEditar" required>
+
+        <label>Preço/KG:</label>
+        <input type="text" id="precoItemEditar" required>
+
+        <button type="submit" class="confirmar">Salvar alterações</button>
+      </form>
+    </div>
+</div>
+
+  
     <script src="script.js"></script>
 </body>
 </html>

@@ -1,6 +1,16 @@
 @font-face {
     font-family: "Sunkissed";
-    src: url("SuperSunkissed.ttf") format("truetype");
+    src: url("./fontes/SuperSunkissed.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Kenyan";
+    src: url("./fontes/Kenyan\ Coffee\ Rg.otf") format("truetype");
+}
+
+@font-face {
+    font-family: "Caviar";
+    src: url("./fontes/CaviarDreams.ttf") format("truetype");
 }
 
 body {
@@ -31,13 +41,15 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;               
+    gap: 10px;      
+    font-family: "Kenyan";         
 }
 
 .tituloLista h2 {
     color: #8C0B0B;
     text-align: center;
     margin: 0;
+    
 }
 
 .acaoLista {
@@ -54,6 +66,7 @@ header {
 #tabelaItensLista {
     margin-top: 15px;
     overflow-x: auto; /* caso a tela fique pequena */
+    font-family: "Caviar";
 }
 
 table {
@@ -94,13 +107,83 @@ tr:hover {
 }
 
 .botaoAdicionar {
-    position: absolute;
-    top: 12rem;
-    left: 28rem;
     transition: transform 0.6s ease-in-out;
     cursor: pointer;
+
 }
 
 .botaoAdicionar:hover {
-    transform: rotate(180deg);
+    transform: rotate(90deg);
 }
+
+/* fundo escurecido */
+.modal-overlay {
+    display: none; /* escondido inicialmente */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6); /* escurece o fundo */
+    backdrop-filter: blur(4px);   /* aplica borrão */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* caixinha branca do modal */
+.modal {
+    background: #f9f6f1;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    width: 300px;
+    position: relative;
+}
+
+/* botão X vermelho */
+.fecharModal {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: red;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.fecharModal:hover {
+    transform: scale(1.2);
+}
+
+/* formulário */
+#formAdicionar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+    font-family: "Caviar";
+}
+
+#formAdicionar input {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.confirmar {
+    background: #8C0B0B;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.confirmar:hover {
+    background: #a31a1a;
+}
+

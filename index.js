@@ -26,6 +26,42 @@ app.get("/itens", async (req,res) => {
     res.send(listaItens);
 });
 
+app.post("/itens", (req, res) => {
+    const { nome, estoque, precoKG } = req.body;
+
+    if (!nome || !estoque || !precoKG) {
+        return res.status(400).send({ erro: "Todos os campos são obrigatórios" });
+    }
+
+    const novoItem = {
+        id: listaItens.length ? listaItens[listaItens.length - 1].id + 1 : 1,
+        nome,
+        estoque,
+        precoKG
+    };
+
+    listaItens.push(novoItem);
+    res.status(201).send(novoItem);
+});
+  
+
+app.put("/itens/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    const { nome, estoque, precoKG } = req.body;
+
+    if (!nome || !estoque || !precoKG) {
+        return res.status(400).send({ erro: "Todos os campos são obrigatórios" });
+    }
+
+    const index = listaItens.findIndex(item => item.id === id);
+    if (index === -1) {
+        return res.status(404).send({ erro: "Item não encontrado" });
+    }
+
+    listaItens[index] = { id, nome, estoque, precoKG };
+    res.send(listaItens[index]);
+});
+
 app.listen(8080, () => {
     console.log("Servidor iniciado na porta 8080: http://localhost:8080");
 });
