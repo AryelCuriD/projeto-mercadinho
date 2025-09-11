@@ -44,24 +44,40 @@
   </div>
 
   <!-- Modal de Editar Item -->
-<div id="modalOverlayEditar" class="modal-overlay">
-    <div class="modal">
-      <button class="fecharModal" onclick="fecharModalEditar()">✖</button>
-      <h3>Editar Item</h3>
-      <form id="formEditar">
-        <label>Nome:</label>
-        <input type="text" id="nomeItemEditar" required>
+<!-- Modal Editar (use as mesmas classes do modal de adicionar) -->
+<div id="modalOverlayEditar" class="modalOverlay" aria-hidden="true">
+  <div class="modalContent">
+    <button class="closeBtn" type="button" onclick="fecharModalEditar()">✖</button>
 
-        <label>Estoque:</label>
-        <input type="text" id="estoqueItemEditar" required>
+    <h3>Editar Item</h3>
 
-        <label>Preço/KG:</label>
-        <input type="text" id="precoItemEditar" required>
+    <form id="formEditar">
+      <label for="nomeItemEditar">Nome:</label>
+      <input type="text" id="nomeItemEditar" name="nomeItemEditar" required>
 
-        <button type="submit" class="confirmar">Salvar alterações</button>
-      </form>
-    </div>
+      <label for="estoqueItemEditar">Estoque:</label>
+      <input type="text" id="estoqueItemEditar" name="estoqueItemEditar" required>
+
+      <label for="precoItemEditar">Preço/KG:</label>
+      <input type="text" id="precoItemEditar" name="precoItemEditar" required>
+
+      <button type="submit" class="confirmar">Salvar alterações</button>
+    </form>
+  </div>
 </div>
+
+<!-- Modal Excluir -->
+<div id="modalOverlayExcluir" class="modalOverlay">
+  <div class="modalContent">
+    <h3>Excluir Item</h3>
+    <p>Tem certeza que deseja excluir este item?</p>
+    <div class="botoesExcluir">
+      <button class="cancelar" onclick="fecharModalExcluir()">Cancelar</button>
+      <button class="excluir" onclick="confirmarExclusao()">Excluir</button>
+    </div>
+  </div>
+</div>
+
 
   
     <script src="script.js"></script>

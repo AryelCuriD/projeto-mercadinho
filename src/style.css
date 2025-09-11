@@ -187,3 +187,121 @@ tr:hover {
     background: #a31a1a;
 }
 
+
+/* overlay e caixa do modal (unificados) */
+.modalOverlay{
+    display: none;           /* escondido ao iniciar */
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modalContent{
+    background: #f9f6f1;
+    padding: 20px 22px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    width: min(420px, 92vw);
+    position: relative;
+    font-family: "Caviar", sans-serif;
+}
+
+/* botão X (canto) */
+.closeBtn{
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: #c40000;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+.closeBtn:hover{ transform: scale(1.12); }
+
+/* título do modal */
+.modalContent h3{
+    margin: 0 0 12px 0;
+    color: #8C0B0B;
+}
+
+/* formulário dentro do modal */
+.modalContent form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.modalContent label {
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.modalContent input[type="text"],
+.modalContent input[type="number"],
+.modalContent input[type="tel"] {
+    padding: 8px 10px;
+    border: 1px solid #d3d3d3;
+    border-radius: 8px;
+    background: #fff;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+.modalContent input:focus {
+    box-shadow: 0 0 0 3px rgba(140,11,11,0.08);
+    border-color: #8C0B0B;
+}
+
+/* botão confirmar (reaproveita classe .confirmar) */
+.confirmar {
+    background: #8C0B0B;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.confirmar:hover { background: #a31a1a; }
+
+.botoesExcluir {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cancelar {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.cancelar:hover {
+    background: #f2f2f2;
+}
+
+.excluir {
+    flex: 1;
+    background: #c40000;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.excluir:hover {
+    background: #e60000;
+}

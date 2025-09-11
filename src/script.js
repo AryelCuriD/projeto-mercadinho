@@ -167,3 +167,38 @@ document.getElementById("formEditar").addEventListener("submit", async function(
         console.error("Erro:", erro);
     }
 });
+
+let idExcluindo = null;
+
+// Abrir modal de excluir
+function excluirItem(id) {
+    idExcluindo = id;
+    document.getElementById("modalOverlayExcluir").style.display = "flex";
+}
+
+// Fechar modal de excluir
+function fecharModalExcluir() {
+    document.getElementById("modalOverlayExcluir").style.display = "none";
+    idExcluindo = null;
+}
+
+// Confirmar exclusão
+async function confirmarExclusao() {
+    if (!idExcluindo) return;
+
+    try {
+        const resposta = await fetch(`/itens/${idExcluindo}`, {
+            method: "DELETE"
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao excluir item");
+        }
+
+        console.log("Item excluído com sucesso");
+        fecharModalExcluir();
+        carregarLista(); // recarregar tabela
+    } catch (erro) {
+        console.error("Erro:", erro);
+    }
+}
